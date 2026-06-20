@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A static Web Application:by Leyna</title>
+    <style>
+
+        /* Styling the body of the webpage */
+        body {
+            background-color: #f6face;
+            color: rgb(243, 240, 220);
+            margin: 0 auto;
+            max-width: 600px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            padding: 20px;
+            justify-content: center;
+        }
+
+        #heading {
+            color: #860f0f;
+            text-align: center;
+            font-family: 'Sitka Subheading', 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+
+        }
+
+        #heading p {
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+
+        
+
+        
+
+        #about-me {
+            background-color: #860f0f;
+            
+            padding: 15px;
+            margin: 15px;
+            
+            border-radius: 10px;
+            font-size: 1.1em;
+        }
+
+         #about-page {
+            background-color: #860f0f;
+            padding: 15px;
+            margin: 15px;
+            border-radius: 10px;
+            font-size: 1.1em;
+        }
+
+        /* Styling the contact section */
+
+         #contact {
+            background-color: #860f0f;
+            padding: 15px;
+            margin: 15px;
+            border-radius: 10px;
+
+        }
+
+        
+
+        #contact p {
+            font-size: 0.8em;
+            margin-left: auto;
+            margin-top: none;
+        }
+
+        
+       div {
+        display: flex;
+        justify-content: center;
+        
+       }
+
+       /* Styling the button */
+
+       #send-btn {
+        
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+       }
+
+       /* Add a hover effect to the button */
+       #send-btn:hover {
+        filter: brightness(1.3);
+
+       }
+
+       /* Styleing the anchor tag inside the button */
+
+       #send-btn a {
+        color: white;
+        text-decoration: none;
+       }
+            
+
+    </style>
+</head>
+<body>
+    <!-- the heading section -->
+
+    <div id="heading">
+    <h1><em>My Static Page</em></h1>
+    <p><strong><em>An Introduction about myself</em></strong></p>
+    </div>
+
+    <!-- the about me section -->
+
+
+    <section id="about-me">
+        <h2><em>About Me</em></h2><hr>
+        <p><em>
+            <strong>Name:</strong> Leyna Essien-Obot Ini<br>
+            <strong>Matriculation Number:</strong> UJ/2024/NS/0554<br>
+            <strong>School:</strong> University of Jos<br>
+            <strong>Department:</strong> Computer Science <br>
+            <strong>Level:</strong> 200lv;<br>
+
+        </em></p>
+        <hr>
+
+        <p><em>
+            I am just partly interested in web development and programming. 
+            I enjoy learning new technologies and applying them to real-world projects. In my free time, 
+            I like to draw and work on personal coding projects and yeah watch movies as well.
+            i still have a lot to learn and I am excited about the journey ahead. 
+            I am looking forward to gaining more experience and knowledge in the field of computer science and web development. 
+            Beyond web development, I am also interested in exploring other areas of computer science, 
+            such as cybersecurity.
+        </em> </p>
+
+       
+
+    </section>
+
+    <!-- the about this page section -->
+
+
+    <section id="about-page">
+        <h2><em>About This Page</em></h2><hr>
+        <p><em>
+            This course work is for INS205. The purpose of this page is to demonstrate my understanding of 
+            web development concepts and to showcase my skills in creating a static web application. 
+        </em>
+        </p>
+    </section>
+
+    <!-- the contact section -->
+
+    <section id="contact">
+        <h3><em>Contact Info</em></h3><hr>
+        <p><em> You can reach me via email at: 2024ns0554@uj.edu.ng </em></p>
+        
+        <div>
+        <button id="send-btn"><a href="mailto:2024ns0554@uj.edu.ng">Send Email</a>
+        </button>
+        </div>
+    </section>
+</body>
+
+<script>
+        /* -------------------------------------------------------
+           Matric-number → button colour
+           Replace the matric value below with your own number.
+           ------------------------------------------------------- */
+        const matric = "UJ/2024/NS/0554"; // <-- CHANGE THIS TO YOUR MAT. NO.
+
+	/* CHANGE NOTHING BEYOND THIS POINT - CHANGE NOTHING BEYOND THIS POINT */ 
+
+        function hashString(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+            }
+            return hash;
+        }
+
+        // Normalise input
+        const normalised = matric.trim().toUpperCase();
+
+        // Map the hash to a hue value between 0 and 359 degrees
+        const hue = hashString(normalised) % 360;
+
+        // Build an HSL colour: fixed saturation & lightness, varying hue
+        const buttonColour = `hsl(${hue}, 65%, 45%)`;
+
+        // Apply the colour to the Send Email button
+        document.getElementById("send-btn").style.background = buttonColour;
+    </script>
+</html>
